@@ -1,0 +1,850 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Demandeur (Station-service) — Naftal GMAO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="81cfbe4e9a18988c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'naftal-navy': '#002B64',
+        'naftal-gold': '#F5B400',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#002B64',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E2FF',
+        'light-on-primary-container': '#001A42',
+        'light-secondary': '#7B5900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD6',
+        'light-on-secondary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#747781',
+        'light-outline-variant': '#C4C6D1',
+        'dark-primary': '#AEC6FF',
+        'dark-on-primary': '#052E67',
+        'dark-primary-container': '#002B64',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#FFD483',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#5D4200',
+        'dark-on-secondary-container': '#FFEFD6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-on-surface': '#D3E4FE',
+        'dark-on-surface-variant': '#C4C6D1',
+        'dark-outline': '#8E909B',
+        'dark-outline-variant': '#434750',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Barre supérieure unifiée -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlCeFamSnMr_nEshmdv9Zc2qbt4o_qno7FsNd5REurMaPcvsbXIdYZQA83yLANp9o_KCxHoqhf_dl9pIluYmXpwPTeI5Nh3nayfvUAV1_XgSqWvMNKlPCBnufjpuu47-Viys2ahQwm86DzkJqEQ4z38Nf6cg9Qlyps1AasGaZVCX9NIOXXdPG4Sz8CaFaOFTsVgaWyFxybjFQ-CSbYZGWKJZXuc9xuuzsKqdu3lulTgH0pgNe0nomXcA" alt="Logo Naftal" class="h-9 w-auto object-contain" data-stitch-original-src="f183a1cd080281d3===../../uploads/image-6962c1.png">
+            <div class="flex flex-col">
+              <span class="font-display text-title-lg text-naftal-navy leading-none" data-design-text-token="title-lg">NAFTAL GMAO</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">STATION S042</span>
+            </div>
+          </div>
+
+          <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-1">
+            <button type="button" id="nav-demandes" class="px-3.5 py-2 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Mes demandes</span>
+            </button>
+            <button type="button" id="nav-declarer" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Déclarer une panne</span>
+            </button>
+            <button type="button" id="nav-equipements" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Équipements station</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-naftal-gold" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Demandeur · Karim Benali</span>
+          </div>
+          <a href="../connexion/Connexion.html" aria-label="Déconnexion" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 flex flex-col gap-6">
+
+      <!-- En-tête de page + Action principale -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-display text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Station-service Alger-Centre (S042)
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Déclarez une nouvelle panne, soumettez une demande d&#39;intervention et suivez son avancement en temps réel.
+          </p>
+        </div>
+
+        <button id="btn-open-declare" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Déclarer une panne</span>
+        </button>
+      </section>
+
+      <!-- Bande KPI -->
+      <section aria-label="Indicateurs de la station" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch gap-4">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Demandes actives</span>
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">assignment</span>
+          </div>
+          <span id="kpi-actives" class="font-display text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">4</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">En attente District</span>
+            <span class="material-symbols-outlined text-warning text-title-lg" aria-hidden="true">hourglass_top</span>
+          </div>
+          <span id="kpi-district" class="font-display text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">1</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">En cours Maintenance</span>
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">build</span>
+          </div>
+          <span id="kpi-maintenance" class="font-display text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">2</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Clôturées (30 j)</span>
+            <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">task_alt</span>
+          </div>
+          <span id="kpi-cloturees" class="font-display text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">11</span>
+        </article>
+      </section>
+
+      <!-- Bandeau confirmation soumission -->
+      <div id="submit-toast" hidden role="status" class="p-4 rounded-md bg-success-container border border-success text-on-success-container flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+          <span id="submit-toast-text" class="font-body text-body-md" data-design-text-token="body-md">Demande d&#39;intervention soumise et transmise au Responsable District.</span>
+        </div>
+        <button type="button" id="close-toast" aria-label="Fermer la notification" class="text-on-success-container hover:opacity-80">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Grille principale scindée : Liste à gauche (7 cols) + Suivi ou Formulaire à droite (5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 items-start gap-6">
+
+        <!-- Colonne gauche : Consultation des demandes -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                Mes demandes d&#39;intervention
+              </h2>
+              <label class="relative flex items-center w-full sm:w-64">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+                <input id="search-di" type="search" placeholder="Réf. ou équipement..." class="w-full pl-9 pr-3 py-2 rounded bg-light-surface border border-light-outline-variant text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+
+            <!-- Filtres par statut -->
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrer par statut">
+              <button type="button" data-filter="all" class="filter-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Toutes (5)</span>
+              </button>
+              <button type="button" data-filter="district" class="filter-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Attente District</span>
+              </button>
+              <button type="button" data-filter="maintenance" class="filter-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">En cours Maintenance</span>
+              </button>
+              <button type="button" data-filter="cloturee" class="filter-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Clôturées</span>
+              </button>
+            </div>
+
+            <!-- Tableau des demandes -->
+            <div class="w-full overflow-x-auto rounded border border-light-outline-variant">
+              <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 text-light-on-surface-variant">
+                        <span class="font-label text-label-md" data-design-text-token="label-md">Référence</span>
+                      </th>
+                      <th scope="col" class="px-4 py-3 text-light-on-surface-variant">
+                        <span class="font-label text-label-md" data-design-text-token="label-md">Équipement &amp; panne</span>
+                      </th>
+                      <th scope="col" class="px-4 py-3 text-light-on-surface-variant">
+                        <span class="font-label text-label-md" data-design-text-token="label-md">Statut</span>
+                      </th>
+                      <th scope="col" class="px-4 py-3 text-light-on-surface-variant">
+                        <span class="font-label text-label-md" data-design-text-token="label-md">Date</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="di-table-body" class="divide-y divide-light-outline-variant">
+                    <tr data-id="DI-2026-0418" data-status="maintenance" aria-selected="true" class="di-row bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                      <td class="px-4 py-3.5 text-light-primary tabular-nums whitespace-nowrap">
+                        <span class="font-mono text-mono-md" data-design-text-token="mono-md">DI-2026-0418</span>
+                      </td>
+                      <td class="px-4 py-3.5">
+                        <div class="flex flex-col">
+                          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Distributeur GPL #2</span>
+                          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pression instable · Arrêt piste</span>
+                        </div>
+                      </td>
+                      <td class="px-4 py-3.5 whitespace-nowrap">
+                        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container">
+                          <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                          <span class="font-label text-label-sm" data-design-text-token="label-sm">En cours Maintenance</span>
+                        </span>
+                      </td>
+                      <td class="px-4 py-3.5 text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">21/12 · 09:15</span>
+                      </td>
+                    </tr>
+
+                    <tr data-id="DI-2026-0415" data-status="district" class="di-row hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                      <td class="px-4 py-3.5 text-light-on-surface tabular-nums whitespace-nowrap">
+                        <span class="font-mono text-mono-md" data-design-text-token="mono-md">DI-2026-0415</span>
+                      </td>
+                      <td class="px-4 py-3.5">
+                        <div class="flex flex-col">
+                          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pompe Gasoil #4</span>
+                          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Défaut afficheur volucompteur</span>
+                        </div>
+                      </td>
+                      <td class="px-4 py-3.5 whitespace-nowrap">
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container">
+                          <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                          <span class="font-label text-label-sm" data-design-text-token="label-sm">En attente District</span>
+                        </span>
+                      </td>
+                      <td class="px-4 py-3.5 text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">20/12 · 16:40</span>
+                      </td>
+                    </tr>
+
+                    <tr data-id="DI-2026-0411" data-status="maintenance" class="di-row hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                      <td class="px-4 py-3.5 text-light-on-surface tabular-nums whitespace-nowrap">
+                        <span class="font-mono text-mono-md" data-design-text-token="mono-md">DI-2026-0411</span>
+                      </td>
+                      <td class="px-4 py-3.5">
+                        <div class="flex flex-col">
+                          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cuve Enterrée C1</span>
+                          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Alarme jauge électronique</span>
+                        </div>
+                      </td>
+                      <td class="px-4 py-3.5 whitespace-nowrap">
+                        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container">
+                          <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                          <span class="font-label text-label-sm" data-design-text-token="label-sm">En cours Maintenance</span>
+                        </span>
+                      </td>
+                      <td class="px-4 py-3.5 text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">19/12 · 11:05</span>
+                      </td>
+                    </tr>
+
+                    <tr data-id="DI-2026-0407" data-status="district" class="di-row hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                      <td class="px-4 py-3.5 text-light-on-surface tabular-nums whitespace-nowrap">
+                        <span class="font-mono text-mono-md" data-design-text-token="mono-md">DI-2026-0407</span>
+                      </td>
+                      <td class="px-4 py-3.5">
+                        <div class="flex flex-col">
+                          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Compresseur d&#39;air</span>
+                          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Surchauffe moteur piste gonflage</span>
+                        </div>
+                      </td>
+                      <td class="px-4 py-3.5 whitespace-nowrap">
+                        <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container">
+                          <span class="w-1.5 h-1.5 rounded-full bg-light-error" aria-hidden="true"></span>
+                          <span class="font-label text-label-sm" data-design-text-token="label-sm">Urgente · Validée Tech</span>
+                        </span>
+                      </td>
+                      <td class="px-4 py-3.5 text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">18/12 · 14:22</span>
+                      </td>
+                    </tr>
+
+                    <tr data-id="DI-2026-0398" data-status="cloturee" class="di-row hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                      <td class="px-4 py-3.5 text-light-on-surface tabular-nums whitespace-nowrap">
+                        <span class="font-mono text-mono-md" data-design-text-token="mono-md">DI-2026-0398</span>
+                      </td>
+                      <td class="px-4 py-3.5">
+                        <div class="flex flex-col">
+                          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Groupe Électrogène</span>
+                          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Remplacement filtre et batterie</span>
+                        </div>
+                      </td>
+                      <td class="px-4 py-3.5 whitespace-nowrap">
+                        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                          <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                          <span class="font-label text-label-sm" data-design-text-token="label-sm">Clôturée</span>
+                        </span>
+                      </td>
+                      <td class="px-4 py-3.5 text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">14/12 · 08:30</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Suivi d'avancement OU Formulaire nouvelle panne -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+
+          <!-- Panneau Suivi d'avancement -->
+          <article id="panel-tracking" class="p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-5">
+            <header class="flex items-start justify-between gap-3 pb-4 border-b border-light-outline-variant">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span id="detail-ref" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">DI-2026-0418</span>
+                  <span id="detail-urgency" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Critique</span>
+                  </span>
+                </div>
+                <h3 id="detail-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                  Distributeur GPL #2
+                </h3>
+                <p id="detail-desc" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Pression instable détectée lors du contrôle matinal. Piste GPL mise à l&#39;arrêt par mesure de sécurité.
+                </p>
+              </div>
+            </header>
+
+            <!-- Circuit d'avancement (Connected Node Track) -->
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface mb-2" data-design-text-token="label-md">État d&#39;avancement du traitement</span>
+
+              <ol id="detail-timeline" class="flex flex-col gap-0">
+                <li class="flex items-start gap-3 pb-4 relative">
+                  <div class="flex flex-col items-center">
+                    <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-success" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">1. Demande soumise (Station S042)</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">21/12/2026 · 09:15 · K. Benali</span>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3 pb-4 relative">
+                  <div class="flex flex-col items-center">
+                    <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-success" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">2. Validée par Responsable District</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">21/12/2026 · 09:42 · M. Rahmani</span>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3 pb-4 relative">
+                  <div class="flex flex-col items-center">
+                    <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-light-primary" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">3. Transmise par Département Technique</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">21/12/2026 · 10:05 · Service Maintenance Nord</span>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3 pb-4 relative">
+                  <div class="flex flex-col items-center">
+                    <span class="w-6 h-6 rounded-full border-2 border-light-primary bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                      <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-light-outline-variant" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">4. Intervention Maintenance en cours</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Intervenant : A. Mansouri · Permis HSE validé</span>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <div class="flex flex-col items-center">
+                    <span class="w-6 h-6 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center shrink-0">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">5</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">5. Validation fin &amp; Clôture Centre</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">En attente du rapport d&#39;intervention</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Besoin de signaler une autre anomalie ?</span>
+              <button type="button" id="btn-switch-declare" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Nouvelle panne</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Panneau Déclarer une nouvelle panne (Formulaire Demande d'intervention) -->
+          <article id="panel-declare" hidden class="p-6 rounded-md bg-light-surface-container-lowest border border-light-primary flex flex-col gap-5">
+            <header class="flex items-center justify-between gap-3 pb-4 border-b border-light-outline-variant">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                  Nouvelle déclaration de panne
+                </h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Remplissez les informations pour soumettre une demande d&#39;intervention.
+                </p>
+              </div>
+              <button id="btn-close-declare" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Fermer le formulaire" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+              </button>
+            </header>
+
+            <form id="declare-form" class="flex flex-col gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Équipement concerné</span>
+                <select id="input-equipement" required class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="Distributeur GPL #2">Distributeur GPL #2</option>
+                  <option value="Pompe Gasoil #4">Pompe Gasoil #4</option>
+                  <option value="Pompe Sans Plomb #1">Pompe Sans Plomb #1</option>
+                  <option value="Cuve Enterrée C1">Cuve Enterrée C1</option>
+                  <option value="Compresseur d&#39;air">Compresseur d&#39;air</option>
+                  <option value="Groupe Électrogène">Groupe Électrogène</option>
+                </select>
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Type de panne</span>
+                  <select id="input-type" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="Mécanique">Mécanique</option>
+                    <option value="Électrique">Électrique</option>
+                    <option value="Hydraulique / Fuite">Hydraulique / Fuite</option>
+                    <option value="Métrologie / Jauge">Métrologie / Jauge</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Niveau d&#39;urgence</span>
+                  <select id="input-urgence" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="Critique">Critique (Arrêt piste)</option>
+                    <option value="Haute">Haute</option>
+                    <option value="Normale">Normale</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Description de la panne</span>
+                <textarea id="input-desc" rows="3" required placeholder="Précisez les symptômes observés, messages d&#39;erreur ou risques sécurité..." class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+              </label>
+
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="input-arret" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Équipement mis à l&#39;arrêt par sécurité</span>
+              </label>
+
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-end gap-3">
+                <button id="btn-cancel-declare" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Annuler</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Soumettre la demande</span>
+                </button>
+              </footer>
+            </form>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var detailsData = {
+        'DI-2026-0418': {
+          title: 'Distributeur GPL #2',
+          urgency: 'Critique',
+          step: 4,
+          desc: "Pression instable détectée lors du contrôle matinal. Piste GPL mise à l'arrêt par mesure de sécurité.",
+          steps: [
+            { done: true, title: '1. Demande soumise (Station S042)', meta: '21/12/2026 · 09:15 · K. Benali' },
+            { done: true, title: '2. Validée par Responsable District', meta: '21/12/2026 · 09:42 · M. Rahmani' },
+            { done: true, title: '3. Transmise par Département Technique', meta: '21/12/2026 · 10:05 · Service Maintenance Nord' },
+            { active: true, title: '4. Intervention Maintenance en cours', meta: 'Intervenant : A. Mansouri · Permis HSE validé' },
+            { title: '5. Validation fin & Clôture Centre', meta: "En attente du rapport d'intervention" }
+          ]
+        },
+        'DI-2026-0415': {
+          title: 'Pompe Gasoil #4',
+          urgency: 'Haute',
+          step: 2,
+          desc: "Écran du volucompteur figé après remise à zéro. En attente de validation par le Responsable District.",
+          steps: [
+            { done: true, title: '1. Demande soumise (Station S042)', meta: '20/12/2026 · 16:40 · K. Benali' },
+            { active: true, title: '2. En attente validation District', meta: 'Soumise à M. Rahmani' },
+            { title: '3. Instruction Département Technique', meta: 'En attente' },
+            { title: '4. Intervention Maintenance', meta: 'En attente' },
+            { title: '5. Validation fin & Clôture Centre', meta: 'En attente' }
+          ]
+        },
+        'DI-2026-0411': {
+          title: 'Cuve Enterrée C1',
+          urgency: 'Haute',
+          step: 4,
+          desc: "Alarme niveau bas intermittente sur la jauge électronique. Diagnostic en cours par le service Maintenance.",
+          steps: [
+            { done: true, title: '1. Demande soumise (Station S042)', meta: '19/12/2026 · 11:05 · K. Benali' },
+            { done: true, title: '2. Validée par Responsable District', meta: '19/12/2026 · 11:30 · M. Rahmani' },
+            { done: true, title: '3. Transmise par Département Technique', meta: '19/12/2026 · 14:00 · Service Maintenance Nord' },
+            { active: true, title: '4. Intervention Maintenance en cours', meta: 'Intervenant : A. Mansouri · Rapport en cours' },
+            { title: '5. Validation fin & Clôture Centre', meta: 'En attente de confirmation Centre' }
+          ]
+        },
+        'DI-2026-0407': {
+          title: "Compresseur d'air",
+          urgency: 'Critique',
+          step: 3,
+          desc: "Surchauffe moteur et disjonction répétée sur la piste de gonflage poids lourds.",
+          steps: [
+            { done: true, title: '1. Demande soumise (Station S042)', meta: '18/12/2026 · 14:22 · K. Benali' },
+            { done: true, title: '2. Validée par Responsable District', meta: '18/12/2026 · 15:00 · M. Rahmani' },
+            { active: true, title: '3. En orientation Département Technique', meta: 'F. Boudiaf · Affectation service maintenance' },
+            { title: '4. Intervention Maintenance', meta: 'En attente' },
+            { title: '5. Validation fin & Clôture Centre', meta: 'En attente' }
+          ]
+        },
+        'DI-2026-0398': {
+          title: 'Groupe Électrogène',
+          urgency: 'Normale',
+          step: 5,
+          desc: "Remplacement du filtre à carburant et test de démarrage automatique validés en fin d'intervention.",
+          steps: [
+            { done: true, title: '1. Demande soumise (Station S042)', meta: '14/12/2026 · 08:30 · K. Benali' },
+            { done: true, title: '2. Validée par Responsable District', meta: '14/12/2026 · 09:05 · M. Rahmani' },
+            { done: true, title: '3. Transmise par Département Technique', meta: '14/12/2026 · 10:15 · Maint. Électromécanique' },
+            { done: true, title: '4. Intervention Maintenance terminée', meta: '15/12/2026 · Rapport RAP-0189.pdf' },
+            { done: true, title: '5. Clôturée par Responsable Centre', meta: '15/12/2026 · 16:20 · S. Haddad' }
+          ]
+        }
+      };
+
+      var panelTracking = document.getElementById('panel-tracking');
+      var panelDeclare = document.getElementById('panel-declare');
+      var btnOpen = document.getElementById('btn-open-declare');
+      var btnSwitch = document.getElementById('btn-switch-declare');
+      var btnClose = document.getElementById('btn-close-declare');
+      var btnCancel = document.getElementById('btn-cancel-declare');
+      var navDeclarer = document.getElementById('nav-declarer');
+      var navDemandes = document.getElementById('nav-demandes');
+      var navEquipements = document.getElementById('nav-equipements');
+      var declareForm = document.getElementById('declare-form');
+      var tableBody = document.getElementById('di-table-body');
+      var toast = document.getElementById('submit-toast');
+      var closeToast = document.getElementById('close-toast');
+      var searchInput = document.getElementById('search-di');
+      var filterChips = document.querySelectorAll('.filter-chip');
+      var diCounter = 419;
+
+      function setActiveNav(activeBtn) {
+        [navDemandes, navDeclarer, navEquipements].forEach(function (btn) {
+          if (!btn) return;
+          var isAct = btn === activeBtn;
+          btn.classList.toggle('bg-light-primary-container', isAct);
+          btn.classList.toggle('text-light-on-primary-container', isAct);
+          btn.classList.toggle('text-light-on-surface-variant', !isAct);
+          btn.classList.toggle('hover:bg-light-surface-container-low', !isAct);
+          btn.classList.toggle('hover:text-light-on-surface', !isAct);
+        });
+      }
+
+      function showDeclare() {
+        panelTracking.hidden = true;
+        panelDeclare.hidden = false;
+        setActiveNav(navDeclarer);
+      }
+
+      function showTracking() {
+        panelDeclare.hidden = true;
+        panelTracking.hidden = false;
+        setActiveNav(navDemandes);
+      }
+
+      function renderTimeline(steps) {
+        var ol = document.getElementById('detail-timeline');
+        if (!ol || !steps) return;
+        ol.innerHTML = steps.map(function (st, idx) {
+          var isLast = idx === steps.length - 1;
+          var lineCls = st.done ? 'bg-success' : (st.active ? 'bg-light-primary' : 'bg-light-outline-variant');
+          var dotHtml = st.done
+            ? '<span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span></span>'
+            : (st.active
+              ? '<span class="w-6 h-6 rounded-full border-2 border-light-primary bg-light-primary-container text-light-primary flex items-center justify-center shrink-0"><span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span></span>'
+              : '<span class="w-6 h-6 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex items-center justify-center shrink-0"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">' + (idx + 1) + '</span></span>');
+          var titleCls = st.active ? 'text-light-primary' : (st.done ? 'text-light-on-surface' : 'text-light-on-surface-variant');
+          return '<li class="flex items-start gap-3 ' + (isLast ? '' : 'pb-4 relative') + '">' +
+            '<div class="flex flex-col items-center">' + dotHtml + (isLast ? '' : '<span class="w-0.5 h-8 ' + lineCls + '" aria-hidden="true"></span>') + '</div>' +
+            '<div class="flex flex-col">' +
+            '<span class="font-label text-label-md ' + titleCls + '" data-design-text-token="label-md">' + st.title + '</span>' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + st.meta + '</span>' +
+            '</div></li>';
+        }).join('');
+      }
+
+      function updateUrgencyBadge(urgency) {
+        var badge = document.getElementById('detail-urgency');
+        if (!badge) return;
+        badge.querySelector('span').textContent = urgency;
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-label text-label-sm ' + (
+          urgency === 'Critique' ? 'bg-light-error-container text-light-on-error-container' :
+          urgency === 'Haute' ? 'bg-warning-container text-on-warning-container' :
+          'bg-light-surface-container-low text-light-on-surface-variant'
+        );
+      }
+
+      if (btnOpen) btnOpen.addEventListener('click', showDeclare);
+      if (btnSwitch) btnSwitch.addEventListener('click', showDeclare);
+      if (navDeclarer) navDeclarer.addEventListener('click', showDeclare);
+      if (btnClose) btnClose.addEventListener('click', showTracking);
+      if (btnCancel) btnCancel.addEventListener('click', showTracking);
+      if (navDemandes) navDemandes.addEventListener('click', showTracking);
+      if (navEquipements) {
+        navEquipements.addEventListener('click', function () {
+          setActiveNav(navEquipements);
+          showDeclare();
+          setActiveNav(navEquipements);
+          var eqSelect = document.getElementById('input-equipement');
+          if (eqSelect) eqSelect.focus();
+        });
+      }
+      if (closeToast) closeToast.addEventListener('click', function () { toast.hidden = true; });
+
+      function bindRows() {
+        var rows = document.querySelectorAll('.di-row');
+        rows.forEach(function (row) {
+          row.onclick = function () {
+            rows.forEach(function (r) {
+              r.removeAttribute('aria-selected');
+              r.classList.remove('bg-light-surface-container-low');
+            });
+            row.setAttribute('aria-selected', 'true');
+            row.classList.add('bg-light-surface-container-low');
+            var id = row.getAttribute('data-id');
+            var info = detailsData[id];
+            if (info) {
+              document.getElementById('detail-ref').textContent = id;
+              document.getElementById('detail-title').textContent = info.title;
+              document.getElementById('detail-desc').textContent = info.desc;
+              updateUrgencyBadge(info.urgency);
+              renderTimeline(info.steps);
+            }
+            showTracking();
+          };
+        });
+      }
+      bindRows();
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          filterChips.forEach(function (c) {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-low', 'text-light-on-surface-variant');
+          });
+          chip.classList.remove('bg-light-surface-container-low', 'text-light-on-surface-variant');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          var filter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.di-row').forEach(function (row) {
+            var match = filter === 'all' || row.getAttribute('data-status') === filter;
+            row.hidden = !match;
+          });
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          var q = searchInput.value.toLowerCase().trim();
+          document.querySelectorAll('.di-row').forEach(function (row) {
+            var txt = row.textContent.toLowerCase();
+            row.hidden = q !== '' && txt.indexOf(q) === -1;
+          });
+        });
+      }
+
+      if (declareForm) {
+        declareForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var eq = document.getElementById('input-equipement').value;
+          var ur = document.getElementById('input-urgence').value;
+          var ds = document.getElementById('input-desc').value.trim() || 'Anomalie signalée par la station';
+          var newId = 'DI-2026-0' + diCounter++;
+          detailsData[newId] = {
+            title: eq,
+            urgency: ur,
+            desc: ds,
+            steps: [
+              { done: true, title: '1. Demande soumise (Station S042)', meta: "Aujourd'hui · K. Benali" },
+              { active: true, title: '2. En attente validation District', meta: 'Transmise à M. Rahmani' },
+              { title: '3. Instruction Département Technique', meta: 'En attente' },
+              { title: '4. Intervention Maintenance', meta: 'En attente' },
+              { title: '5. Validation fin & Clôture Centre', meta: 'En attente' }
+            ]
+          };
+
+          var tr = document.createElement('tr');
+          tr.setAttribute('data-id', newId);
+          tr.setAttribute('data-status', 'district');
+          tr.className = 'di-row bg-light-surface-container-low cursor-pointer transition-colors duration-state-change';
+          tr.innerHTML =
+            '<td class="px-4 py-3.5 text-light-primary tabular-nums whitespace-nowrap"><span class="font-mono text-mono-md" data-design-text-token="mono-md">' + newId + '</span></td>' +
+            '<td class="px-4 py-3.5"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + eq + '</span><span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">' + ds + '</span></div></td>' +
+            '<td class="px-4 py-3.5 whitespace-nowrap"><span role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container"><span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span><span class="font-label text-label-sm" data-design-text-token="label-sm">En attente District</span></span></td>' +
+            '<td class="px-4 py-3.5 text-light-on-surface-variant tabular-nums whitespace-nowrap"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">21/12 · 11:30</span></td>';
+
+          tableBody.insertBefore(tr, tableBody.firstChild);
+          var kpiActives = document.getElementById('kpi-actives');
+          var kpiDistrict = document.getElementById('kpi-district');
+          if (kpiActives) kpiActives.textContent = String(parseInt(kpiActives.textContent, 10) + 1);
+          if (kpiDistrict) kpiDistrict.textContent = String(parseInt(kpiDistrict.textContent, 10) + 1);
+          var allChip = document.querySelector('.filter-chip[data-filter="all"] span');
+          if (allChip) allChip.textContent = 'Toutes (' + tableBody.querySelectorAll('.di-row').length + ')';
+
+          bindRows();
+          tr.click();
+          declareForm.reset();
+          toast.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

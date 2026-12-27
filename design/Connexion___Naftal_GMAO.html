@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — Naftal GMAO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="81cfbe4e9a18988c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'naftal-navy': '#002B64',
+        'naftal-gold': '#F5B400',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#002B64',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E2FF',
+        'light-on-primary-container': '#001A42',
+        'light-secondary': '#7B5900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD6',
+        'light-on-secondary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#747781',
+        'light-outline-variant': '#C4C6D1',
+        'dark-primary': '#AEC6FF',
+        'dark-on-primary': '#052E67',
+        'dark-primary-container': '#002B64',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#FFD483',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#5D4200',
+        'dark-on-secondary-container': '#FFEFD6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-on-surface': '#D3E4FE',
+        'dark-on-surface-variant': '#C4C6D1',
+        'dark-outline': '#8E909B',
+        'dark-outline-variant': '#434750',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+
+    <!-- Panneau institutionnel Naftal -->
+    <aside class="lg:col-span-5 bg-naftal-navy text-light-on-primary p-8 lg:p-12 flex flex-col justify-between gap-8">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-4">
+          <div class="bg-light-surface-container-lowest rounded-md p-2.5 flex items-center justify-center shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlCeFamSnMr_nEshmdv9Zc2qbt4o_qno7FsNd5REurMaPcvsbXIdYZQA83yLANp9o_KCxHoqhf_dl9pIluYmXpwPTeI5Nh3nayfvUAV1_XgSqWvMNKlPCBnufjpuu47-Viys2ahQwm86DzkJqEQ4z38Nf6cg9Qlyps1AasGaZVCX9NIOXXdPG4Sz8CaFaOFTsVgaWyFxybjFQ-CSbYZGWKJZXuc9xuuzsKqdu3lulTgH0pgNe0nomXcA" alt="Logo officiel Naftal" class="h-12 w-auto object-contain" data-stitch-original-src="f183a1cd080281d3===../../uploads/image-6962c1.png">
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-headline-lg text-light-on-primary tracking-wide" data-design-text-token="headline-lg">NAFTAL GMAO</span>
+            <span class="font-mono text-mono-sm text-naftal-gold" data-design-text-token="mono-sm">GESTION DES PANNES &amp; INTERVENTIONS</span>
+          </div>
+        </div>
+
+        <div class="w-16 h-1 bg-naftal-gold rounded-full" aria-hidden="true"></div>
+
+        <div class="flex flex-col gap-3 max-w-md">
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+            Continuité technique de vos stations-service
+          </h1>
+          <p class="font-body text-body-lg text-light-primary-container text-pretty" data-design-text-token="body-lg">
+            Déclarez les pannes équipements, suivez les validations hiérarchiques et pilotez chaque intervention de maintenance jusqu&#39;à sa clôture.
+          </p>
+        </div>
+
+        <!-- Chaîne opérationnelle -->
+        <div class="flex flex-col gap-3 pt-4 border-t border-light-on-primary-container">
+          <span class="font-label text-label-md text-naftal-gold" data-design-text-token="label-md">Chaîne de traitement intégrée</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-naftal-gold text-title-lg" aria-hidden="true">local_gas_station</span>
+              <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">Station-service &amp; District</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-naftal-gold text-title-lg" aria-hidden="true">engineering</span>
+              <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">Département Technique</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-naftal-gold text-title-lg" aria-hidden="true">verified_user</span>
+              <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">Permis de travail HSE</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-naftal-gold text-title-lg" aria-hidden="true">build_circle</span>
+              <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">Maintenance &amp; Intervenants</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-between gap-4 pt-6 border-t border-light-on-primary-container">
+        <span class="font-mono text-mono-sm text-light-primary-container tabular-nums" data-design-text-token="mono-sm">NAFTAL SPA · DIRECTION MAINTENANCE</span>
+        <span class="font-mono text-mono-sm text-naftal-gold tabular-nums" data-design-text-token="mono-sm">v2.4</span>
+      </footer>
+    </aside>
+
+    <!-- Formulaire de connexion -->
+    <main class="lg:col-span-7 flex flex-col items-center justify-center p-6 sm:p-12 bg-light-surface">
+      <div class="w-full max-w-md flex flex-col gap-6">
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-8 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-6">
+          <header class="flex flex-col gap-1.5">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Connexion à la plateforme
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Saisissez vos identifiants professionnels Naftal pour accéder à votre espace métier.
+            </p>
+          </header>
+
+          <form id="login-form" class="flex flex-col gap-5" novalidate>
+            <!-- Identifiant -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email professionnel ou matricule</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">badge</span>
+                <input id="login-email" type="email" list="naftal-accounts" value="k.benali@naftal.dz" placeholder="k.benali@naftal.dz" inputmode="email" required class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <datalist id="naftal-accounts">
+                  <option value="k.benali@naftal.dz">01. Demandeur (Station-service S042)</option>
+                  <option value="m.rahmani@naftal.dz">02. Responsable district (Alger)</option>
+                  <option value="s.haddad@naftal.dz">03. Responsable centre</option>
+                  <option value="n.khelifi@naftal.dz">04. Responsable HSE</option>
+                  <option value="y.cherif@naftal.dz">05. Administrateur</option>
+                  <option value="f.boudiaf@naftal.dz">06. Département technique</option>
+                  <option value="r.ziane@naftal.dz">07. Service de maintenance</option>
+                  <option value="a.mansouri@naftal.dz">08. Intervenant technique</option>
+                </datalist>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Compte @naftal.dz ou matricule à 6 chiffres</span>
+            </label>
+
+            <!-- Mot de passe -->
+            <div class="flex flex-col gap-1.5 w-full">
+              <div class="flex items-center justify-between gap-2">
+                <label for="login-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mot de passe</label>
+                <a href="#reset" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Mot de passe oublié ?</a>
+              </div>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">lock</span>
+                <input id="login-password" type="password" value="Naftal2026!" placeholder="Saisissez votre mot de passe" autocomplete="current-password" required class="w-full pl-10 pr-11 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <button id="toggle-password" type="button" aria-label="Afficher le mot de passe" class="absolute right-2 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Options session -->
+            <div class="flex items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Maintenir la session sur ce poste</span>
+              </label>
+            </div>
+
+            <!-- Retour validation -->
+            <div id="login-feedback" hidden role="status" class="p-3 rounded bg-success-container text-on-success-container flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+              <span id="login-feedback-text" class="font-body text-body-sm" data-design-text-token="body-sm">Authentification vérifiée — redirection vers votre espace Station-service.</span>
+            </div>
+
+            <!-- Bouton principal -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Se connecter</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+        </article>
+
+        <p class="text-center font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">
+          Accès géré par l&#39;Administrateur GMAO · Support DSI Naftal (poste 4400)
+        </p>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var roleRoutes = {
+        'k.benali@naftal.dz': { url: '../demandeur-station/EspaceDemandeur.html', label: 'Demandeur (Station-service)' },
+        'm.rahmani@naftal.dz': { url: '../responsable-district/EspaceDistrict.html', label: 'Responsable district' },
+        's.haddad@naftal.dz': { url: '../responsable-centre/EspaceCentre.html', label: 'Responsable centre' },
+        'n.khelifi@naftal.dz': { url: '../responsable-hse/EspaceHSE.html', label: 'Responsable HSE' },
+        'y.cherif@naftal.dz': { url: '../administrateur/EspaceAdmin.html', label: 'Administrateur' },
+        'f.boudiaf@naftal.dz': { url: '../departement-technique/EspaceTech.html', label: 'Département technique' },
+        'r.ziane@naftal.dz': { url: '../service-maintenance/EspaceMaintenance.html', label: 'Service de maintenance' },
+        'a.mansouri@naftal.dz': { url: '../intervenant-technique/EspaceIntervenant.html', label: 'Intervenant technique' }
+      };
+
+      var toggleBtn = document.getElementById('toggle-password');
+      var emailInput = document.getElementById('login-email');
+      var pwdInput = document.getElementById('login-password');
+      var pwdIcon = document.getElementById('toggle-password-icon');
+      var form = document.getElementById('login-form');
+      var feedback = document.getElementById('login-feedback');
+      var feedbackText = document.getElementById('login-feedback-text');
+
+      if (toggleBtn && pwdInput && pwdIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isPwd = pwdInput.type === 'password';
+          pwdInput.type = isPwd ? 'text' : 'password';
+          pwdIcon.textContent = isPwd ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPwd ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+        });
+      }
+
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var email = (emailInput ? emailInput.value : '').trim().toLowerCase();
+          var target = roleRoutes[email] || roleRoutes['k.benali@naftal.dz'];
+          if (feedbackText) {
+            feedbackText.textContent = 'Authentification vérifiée — redirection vers ' + target.label + '...';
+          }
+          feedback.hidden = false;
+          setTimeout(function () {
+            window.location.href = target.url;
+          }, 500);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

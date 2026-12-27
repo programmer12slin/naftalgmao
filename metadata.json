@@ -1,0 +1,6 @@
+{
+  "name": "Naftal GMAO",
+  "description": "Plateforme de gestion des pannes et des interventions de maintenance pour les stations-service Naftal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

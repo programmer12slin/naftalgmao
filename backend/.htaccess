@@ -1,0 +1,19 @@
+Options -Indexes
+RewriteEngine On
+
+# Transmettre l'en-tête Authorization à PHP sous Apache/XAMPP
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+# Bloquer l'accès HTTP direct aux fichiers de configuration et au script SQL
+RewriteRule ^(config|sql)/ - [F,L]
+
+# Autoriser les requêtes CORS preflight OPTIONS
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Si le fichier PHP cible existe, l'exécuter directement
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

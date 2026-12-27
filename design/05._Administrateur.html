@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Administrateur — Naftal GMAO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="81cfbe4e9a18988c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'naftal-navy': '#002B64',
+        'naftal-gold': '#F5B400',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#002B64',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E2FF',
+        'light-on-primary-container': '#001A42',
+        'light-secondary': '#7B5900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD6',
+        'light-on-secondary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#747781',
+        'light-outline-variant': '#C4C6D1',
+        'dark-primary': '#AEC6FF',
+        'dark-on-primary': '#052E67',
+        'dark-primary-container': '#002B64',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#FFD483',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#5D4200',
+        'dark-on-secondary-container': '#FFEFD6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-on-surface': '#D3E4FE',
+        'dark-on-surface-variant': '#C4C6D1',
+        'dark-outline': '#8E909B',
+        'dark-outline-variant': '#434750',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Barre supérieure unifiée -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlCeFamSnMr_nEshmdv9Zc2qbt4o_qno7FsNd5REurMaPcvsbXIdYZQA83yLANp9o_KCxHoqhf_dl9pIluYmXpwPTeI5Nh3nayfvUAV1_XgSqWvMNKlPCBnufjpuu47-Viys2ahQwm86DzkJqEQ4z38Nf6cg9Qlyps1AasGaZVCX9NIOXXdPG4Sz8CaFaOFTsVgaWyFxybjFQ-CSbYZGWKJZXuc9xuuzsKqdu3lulTgH0pgNe0nomXcA" alt="Logo Naftal" class="h-9 w-auto object-contain" data-stitch-original-src="f183a1cd080281d3===../../uploads/image-6962c1.png">
+            <div class="flex flex-col">
+              <span class="font-display text-title-lg text-naftal-navy leading-none" data-design-text-token="title-lg">NAFTAL GMAO</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ADMINISTRATION SYSTÈME</span>
+            </div>
+          </div>
+
+          <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-1">
+            <button type="button" id="tab-users" class="admin-tab px-3.5 py-2 rounded bg-light-primary-container text-light-on-primary-container">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Utilisateurs &amp; rôles</span>
+            </button>
+            <button type="button" id="tab-assets" class="admin-tab px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Gestion des biens</span>
+            </button>
+            <button type="button" id="tab-logs" class="admin-tab px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Données plateforme</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-naftal-gold" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Administrateur · Y. Cherif</span>
+          </div>
+          <a href="../connexion/Connexion.html" aria-label="Déconnexion" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 flex flex-col gap-6">
+
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-display text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Administration — Comptes, rôles &amp; patrimoine biens
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Gérez les utilisateurs, les permissions des 8 profils métiers, le parc des biens et les journaux de la plateforme.
+          </p>
+        </div>
+
+        <button id="btn-add-user" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Ajouter un utilisateur</span>
+        </button>
+      </section>
+
+      <!-- KPI -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch gap-4">
+        <article class="h-full p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Utilisateurs actifs</span>
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">group</span>
+          </div>
+          <span class="font-display text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">142</span>
+        </article>
+
+        <article class="h-full p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Rôles configurés</span>
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <span class="font-display text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">8</span>
+        </article>
+
+        <article class="h-full p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Biens enregistrés</span>
+            <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">precision_manufacturing</span>
+          </div>
+          <span class="font-display text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">684</span>
+        </article>
+
+        <article class="h-full p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Comptes désactivés</span>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-title-lg" aria-hidden="true">person_off</span>
+          </div>
+          <span class="font-display text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">6</span>
+        </article>
+      </section>
+
+      <!-- Vue Utilisateurs & Biens -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 items-start gap-6">
+
+        <!-- Table Utilisateurs -->
+        <div class="lg:col-span-7 p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Comptes utilisateurs</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">4 affichés / 142</span>
+          </div>
+
+          <div id="user-form-box" hidden class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="new-user-name" type="text" placeholder="Nom complet" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface">
+              <input id="new-user-email" type="email" placeholder="email@naftal.dz" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface">
+              <select id="new-user-role" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface">
+                <option>Demandeur (S042)</option>
+                <option>Responsable District</option>
+                <option>Responsable Centre</option>
+                <option>Responsable HSE</option>
+                <option>Département Technique</option>
+                <option>Service Maintenance</option>
+                <option>Intervenant Technique</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-end gap-2">
+              <button id="btn-cancel-user" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Annuler</span>
+              </button>
+              <button id="btn-save-user" type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Enregistrer</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded border border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-label text-label-md" data-design-text-token="label-md">Utilisateur</span></th>
+                  <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-label text-label-md" data-design-text-token="label-md">Rôle métier</span></th>
+                  <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-label text-label-md" data-design-text-token="label-md">État</span></th>
+                  <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-label text-label-md" data-design-text-token="label-md">Action</span></th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-body" class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Karim Benali</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">k.benali@naftal.dz</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Demandeur (S042)</span></td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Actif</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3"><button type="button" class="user-toggle font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Désactiver</button></td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Mourad Rahmani</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">m.rahmani@naftal.dz</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Responsable District</span></td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Actif</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3"><button type="button" class="user-toggle font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Désactiver</button></td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Nadia Khelifi</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">n.khelifi@naftal.dz</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Responsable HSE</span></td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Actif</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3"><button type="button" class="user-toggle font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Désactiver</button></td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Riad Toumi</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">r.toumi@naftal.dz</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Intervenant Technique</span></td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Désactivé</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3"><button type="button" class="user-toggle font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Réactiver</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Gestion rapide des biens & permissions -->
+        <article class="lg:col-span-5 p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-5">
+          <header class="flex items-center justify-between gap-2 pb-4 border-b border-light-outline-variant">
+            <div class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Parc des biens — Station S042</h3>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ajouter, modifier ou consulter les équipements</span>
+            </div>
+            <button id="btn-add-asset" type="button" class="px-3 py-1.5 rounded bg-light-primary-container text-light-on-primary-container">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">+ Nouveau bien</span>
+            </button>
+          </header>
+
+          <div id="asset-form-box" hidden class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5">
+            <input id="new-asset-name" type="text" placeholder="Nom de l&#39;équipement" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface">
+            <input id="new-asset-code" type="text" placeholder="Code &amp; zone (ex. EQ-S042-SP01 · Piste VL)" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface">
+            <div class="flex items-center justify-end gap-2">
+              <button id="btn-cancel-asset" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Annuler</span>
+              </button>
+              <button id="btn-save-asset" type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Ajouter</span>
+              </button>
+            </div>
+          </div>
+
+          <ul id="admin-assets-list" class="flex flex-col gap-2.5">
+            <li class="p-3 rounded bg-light-surface-container-low flex items-center justify-between gap-3">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Distributeur GPL #2</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">EQ-S042-GPL02 · Piste GPL</span>
+              </div>
+              <button type="button" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Éditer</button>
+            </li>
+            <li class="p-3 rounded bg-light-surface-container-low flex items-center justify-between gap-3">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pompe Gasoil #4</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">EQ-S042-GO04 · Piste PL</span>
+              </div>
+              <button type="button" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Éditer</button>
+            </li>
+            <li class="p-3 rounded bg-light-surface-container-low flex items-center justify-between gap-3">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cuve Enterrée C1 (30 m3)</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">EQ-S042-CUV01 · Stockage</span>
+              </div>
+              <button type="button" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Éditer</button>
+            </li>
+          </ul>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var userFormBox = document.getElementById('user-form-box');
+      var assetFormBox = document.getElementById('asset-form-box');
+      var usersBody = document.getElementById('admin-users-body');
+      var assetsList = document.getElementById('admin-assets-list');
+      var kpiCards = document.querySelectorAll('main section:nth-of-type(2) article .font-display');
+      var kpiActive = kpiCards[0];
+      var kpiAssets = kpiCards[2];
+      var kpiDisabled = kpiCards[3];
+
+      document.querySelectorAll('.admin-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.admin-tab').forEach(function (t) {
+            t.classList.remove('bg-light-primary-container', 'text-light-on-primary-container');
+            t.classList.add('text-light-on-surface-variant');
+          });
+          tab.classList.add('bg-light-primary-container', 'text-light-on-primary-container');
+          tab.classList.remove('text-light-on-surface-variant');
+        });
+      });
+
+      function bindUserToggles() {
+        document.querySelectorAll('.user-toggle').forEach(function (btn) {
+          btn.onclick = function () {
+            var row = btn.closest('tr');
+            var badge = row.querySelector('td:nth-child(3) > span');
+            var isAct = btn.textContent.trim() !== 'Réactiver';
+            if (isAct) {
+              badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container';
+              badge.innerHTML = '<span class="font-label text-label-sm" data-design-text-token="label-sm">Désactivé</span>';
+              btn.textContent = 'Réactiver';
+              if (kpiActive) kpiActive.textContent = String(parseInt(kpiActive.textContent, 10) - 1);
+              if (kpiDisabled) kpiDisabled.textContent = String(parseInt(kpiDisabled.textContent, 10) + 1);
+            } else {
+              badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container';
+              badge.innerHTML = '<span class="font-label text-label-sm" data-design-text-token="label-sm">Actif</span>';
+              btn.textContent = 'Désactiver';
+              if (kpiActive) kpiActive.textContent = String(parseInt(kpiActive.textContent, 10) + 1);
+              if (kpiDisabled) kpiDisabled.textContent = String(parseInt(kpiDisabled.textContent, 10) - 1);
+            }
+          };
+        });
+      }
+      bindUserToggles();
+
+      document.getElementById('btn-add-user').addEventListener('click', function () {
+        userFormBox.hidden = !userFormBox.hidden;
+      });
+      document.getElementById('btn-cancel-user').addEventListener('click', function () {
+        userFormBox.hidden = true;
+      });
+      document.getElementById('btn-save-user').addEventListener('click', function () {
+        var name = document.getElementById('new-user-name').value.trim();
+        var email = document.getElementById('new-user-email').value.trim();
+        var role = document.getElementById('new-user-role').value;
+        if (!name || !email) return;
+        var tr = document.createElement('tr');
+        tr.className = 'hover:bg-light-surface-container-low';
+        tr.innerHTML =
+          '<td class="px-4 py-3"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + name + '</span><span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">' + email + '</span></div></td>' +
+          '<td class="px-4 py-3"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">' + role + '</span></td>' +
+          '<td class="px-4 py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container"><span class="font-label text-label-sm" data-design-text-token="label-sm">Actif</span></span></td>' +
+          '<td class="px-4 py-3"><button type="button" class="user-toggle font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Désactiver</button></td>';
+        usersBody.insertBefore(tr, usersBody.firstChild);
+        if (kpiActive) kpiActive.textContent = String(parseInt(kpiActive.textContent, 10) + 1);
+        bindUserToggles();
+        document.getElementById('new-user-name').value = '';
+        document.getElementById('new-user-email').value = '';
+        userFormBox.hidden = true;
+      });
+
+      document.getElementById('btn-add-asset').addEventListener('click', function () {
+        assetFormBox.hidden = !assetFormBox.hidden;
+      });
+      document.getElementById('btn-cancel-asset').addEventListener('click', function () {
+        assetFormBox.hidden = true;
+      });
+      document.getElementById('btn-save-asset').addEventListener('click', function () {
+        var name = document.getElementById('new-asset-name').value.trim();
+        var code = document.getElementById('new-asset-code').value.trim() || 'EQ-S042-NEW · Station S042';
+        if (!name) return;
+        var li = document.createElement('li');
+        li.className = 'p-3 rounded bg-light-surface-container-low flex items-center justify-between gap-3';
+        li.innerHTML =
+          '<div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + name + '</span><span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">' + code + '</span></div>' +
+          '<button type="button" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Éditer</button>';
+        assetsList.insertBefore(li, assetsList.firstChild);
+        if (kpiAssets) kpiAssets.textContent = String(parseInt(kpiAssets.textContent, 10) + 1);
+        document.getElementById('new-asset-name').value = '';
+        document.getElementById('new-asset-code').value = '';
+        assetFormBox.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>
